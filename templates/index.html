@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicción del Costo del Seguro Médico</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <!-- Google Fonts Roboto -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" />
+    <!-- MDBootstrap -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.0.0/mdb.min.css" />
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 700px;
+            margin-top: 50px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .form-outline .form-control ~ .form-label {
+            top: 0.8rem;
+            left: 0.75rem;
+            padding-left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">Predicción del Costo del Seguro Médico</h2>
+        <p class="text-center text-muted mb-5">Introduce las características para predecir el costo del seguro médico.</p>
+
+        <form class="needs-validation" action="/iApredict" method="post">
+            <!-- Sex -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">Genero:&nbsp;&nbsp;&nbsp;</label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sex" id="female" value="Female" {{ 'checked' if sex == 'Female' else '' }} />
+                    <label class="form-check-label" for="female">Femenino</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sex" id="male" value="Male" {{ 'checked' if sex == 'Male' else '' }} />
+                    <label class="form-check-label" for="male">Masculino</label>
+                </div>
+            </div>
+
+            <!-- Smoker -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">Fumador:&nbsp;&nbsp;&nbsp;</label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="smoker" id="smoker_no" value="No" {{ 'checked' if smoker == 'No' else '' }} />
+                    <label class="form-check-label" for="smoker_no">No</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="smoker" id="smoker_yes" value="Yes" {{ 'checked' if smoker == 'Yes' else '' }} />
+                    <label class="form-check-label" for="smoker_yes">Sí</label>
+                </div>
+            </div>
+
+            <!-- Region -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">Región</label>
+                <div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="region" id="region_northeast" value="Northeast" {{ 'checked' if region == 'Northeast' else '' }} />
+                        <label class="form-check-label" for="region_northeast">Northeast</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="region" id="region_northwest" value="Northwest" {{ 'checked' if region == 'Northwest' else '' }} />
+                        <label class="form-check-label" for="region_northwest">Northwest</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="region" id="region_southeast" value="Southeast" {{ 'checked' if region == 'Southeast' else '' }} />
+                        <label class="form-check-label" for="region_southeast">Southeast</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="region" id="region_southwest" value="Southwest" {{ 'checked' if region == 'Southwest' else '' }} />
+                        <label class="form-check-label" for="region_southwest">Southwest</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Age -->
+             <!-- <label class="form-label" for="age">Edad</label> -->
+            <div class="input-group form-outline mb-4">
+                <span class="input-group-text bg-primary text-light">Edad</span>
+                <input type="number" id="age" name="age" class="form-control" min="18" max="100" step="1" value={{age}} required/>
+                <div class="invalid-tooltip">Este campo es requerido</div>
+            </div>
+
+            <!-- BMI -->
+            <div class="input-group form-outline mb-4">
+                <span class="input-group-text bg-primary text-light">&nbsp;BMI&nbsp;</span>
+                <input type="number" id="bmi" name="bmi" class="form-control" min="15.0" max="50.0" step="0.1" value="{{bmi}}" required/>
+                <div class="invalid-tooltip">Este campo es requerido</div>
+            </div>
+
+            <!-- Children -->
+            <div class="input-group form-outline mb-4">
+                <span class="input-group-text bg-primary text-light">Hijos</span>
+                <input type="number" id="children" name="children" class="form-control" min="0" max="10" step="1" value="{{children}}" required/>
+                <div class="invalid-tooltip">Este campo es requerido</div>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary btn-block mb-4">Predecir Costo</button>
+        </form>
+
+        {% if prediction_result %}
+            <div class="alert alert-success text-center" role="alert">
+                <strong>Costo del seguro predicho: $</strong> {{ prediction_result }}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- MDBootstrap JS -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.0.0/mdb.min.js"></script>
+</body>
+</html>
